@@ -17,5 +17,16 @@ fn main() {
     // 03: DM channel D... succeeds
     let r2 = integration_slack::post_message("D998877", 12, 200, 0);
     assert(r2.ok && r2.delivered_bytes == 12);
+    // diagnostic coverage
+    assert(integration_slack::slack_diagnostic(0) == "ok");
+    assert(integration_slack::slack_diagnostic(1) == "invalid_slack_channel_id");
+    assert(integration_slack::slack_diagnostic(2) == "invalid_message_length");
+    assert(integration_slack::slack_diagnostic(3) == "slack_rate_limited_429");
+    assert(integration_slack::slack_diagnostic(4) == "slack_api_error");
+    assert(integration_slack::slack_diagnostic(99) == "unknown_slack_error");
+    assert(integration_slack::slack_diagnostic(-1) == "unknown_slack_error");
+    // edge coverage
+    let e4 = integration_slack::post_message("C01AB23CD", 100, 500, 0);
+    assert(!e4.ok && e4.rc == 4 && integration_slack::slack_diagnostic(e4.rc) == "slack_api_error");
     print("E2E OK");
 }
