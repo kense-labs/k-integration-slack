@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_slack_core;
 import std;
 
 fn valid_channel(ch: const u8[:]) -> bool {

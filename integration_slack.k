@@ -1,6 +1,6 @@
 namespace integration_slack;
 import std;
-import .internal.core;
+import .internal.integration_slack_core;
 
 struct SlackPostResult {
     ok:              bool = false,
@@ -24,7 +24,7 @@ fn post_message(
     http_status: i64,
     retry_after: i64,
 ) -> SlackPostResult {
-    if !core::valid_channel(channel) {
+    if !integration_slack_core::valid_channel(channel) {
         return SlackPostResult { ok: false, rc: 1, .. };
     }
     if text_len <= 0 || text_len > 4000 {
