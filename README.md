@@ -1,6 +1,6 @@
 # k-integration-slack
 
-K0584 · 协作消息客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0584 · 协作消息客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Slack chat.postMessage 客户端契约：校验频道 ID 前缀（C/G/D）、消息长度 <=4000 及 429 Retry-After 限流退避。
 
@@ -11,7 +11,7 @@ Slack chat.postMessage 客户端契约：校验频道 ID 前缀（C/G/D）、消
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_slack;`：
 
 ```sh
-k add kense-labs/k-integration-slack --version "^0.1.0"
+k add kense-labs/k-integration-slack --version "^0.1.1"
 k lock
 k audit
 ```
