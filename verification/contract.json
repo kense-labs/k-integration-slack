@@ -1,0 +1,8 @@
+{
+  "scope": "Slack chat.postMessage 客户端契约：校验频道 ID 前缀（C/G/D）、消息长度 <=4000 及 429 Retry-After 限流退避。",
+  "domain": "频道 ID 格式、空/超长消息体、200/429 响应状态与重试时间组合。",
+  "mutant": [
+    "text_len <= 0 || text_len > 4000",
+    "text_len <= 0 || text_len > 4001"
+  ]
+}
