@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `eb54d01dde703d7c2cb80da578908ff4caa0b3c2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a8f9686b07dafec8cd9bf942c585f7a7b2c833e3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Slack chat.postMessage 客户端契约：校验频道 ID 前缀（C/G/D）、消息长度 <=4000 及 429 Retry-After 限流退避。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为频道 ID 格式、空/超长消息体、200/429 响应状态与重试时间组合。
