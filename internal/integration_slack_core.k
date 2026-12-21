@@ -1,7 +1,7 @@
 namespace integration_slack_core;
 import std;
 
-fn valid_channel(ch: const u8[:]) -> bool {
+inline fn valid_channel(ch: const u8[:]) -> bool {
     if ch.len < 4 || ch.len > 16 { return false; }
     let p = ch[0];
     if p != 67 && p != 71 && p != 68 { return false; } // C, G, D

@@ -9,7 +9,7 @@ struct SlackPostResult {
     delivered_bytes: i64  = 0,
 }
 
-fn slack_diagnostic(rc: i64) -> const u8[:] {
+inline fn slack_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_slack_channel_id"; }
     if rc == 2 { return "invalid_message_length"; }
@@ -18,7 +18,7 @@ fn slack_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_slack_error";
 }
 
-fn post_message(
+inline fn post_message(
     channel:     const u8[:],
     text_len:    i64,
     http_status: i64,
